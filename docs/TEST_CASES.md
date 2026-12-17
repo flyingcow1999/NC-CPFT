@@ -26,17 +26,20 @@ Trace R1–R10 to [the PDF sections and workbook rows](BUSINESS_RULES.md). Use a
 
 | ID / pages | Fixture or action | Expected evidence |
 |---|---|---|
-| R1 A D G H | Review roster with duplicate player across teams and uniform instructions | One team per player, same-color team clothing. Eligibility limits await 组队指导意见 |
+| R1 A D G H | Review roster with duplicate player across teams and uniform instructions | One team per player, same-color team clothing. Respect player choice across affiliations without origin or residence checks |
+| R1 A G K | Compare a second team, a joint team and an unaffiliated player | Require committee approval for the second team, describe joint teams as discouraged and offer committee placement guidance |
 | R2 A B C K | Load completed two-group schedule and switch groups | Seven teams each, six fixtures and one bye each over seven rounds, 21 distinct pairings per group on Nov 14, four qualifiers each |
 | R3 C F K L | Supply known ranks different from draw numbers | Nov 15 QFs pair A1/B4, B2/A3, B1/A4, A2/B3. First two winners in this list meet, last two meet. Winners play final, losers play for third |
-| R4 D E I | Home wins first three, Guest wins last two. Reverse sides | Still incomplete at 3–0. Final 3–2 or 2–3 with corresponding W/L and WD. Reject 5–2 as an ordinary final |
+| R4 D E I | Home wins first three, Guest wins last two. Reverse sides | Still incomplete at 3–0. Final 3–2 or 2–3 with Home WD +1 or −1 respectively and opposite Guest WD. Reject 5–2 as an ordinary final |
 | R4 I L | Record approved in-play individual forfeits at both stages | Group 0–1 with 0–15, knockout 0–2 with 0–11 scores. Verify exceptional storage with committee |
 | R4–R5 E I J | Review match procedure | Paddle spin determines choice of end, other side serves. Assigned courts and balls, one one-minute timeout per side per game |
 | R5 E I | Compare group final candidates 15–13, 15–14, 16–14, 20–19, 21–19 | Only 15–13, 16–14 and 20–19 are valid ordinary finals. Switch at 8 without rest, no deuce switch |
 | R5 E I | Compare knockout 11–9, 11–10, 12–10, 15–14, 16–14 and series 2–0 versus 2–1 | Only 11–9, 12–10 and 15–14 valid. No played third game after 2–0. Switch after games one and two and at 6 in game three, no deuce switch |
+| R5 B D | Review a team with home and guest group matches and a knockout match | Returned WD and PD totals and splits exclude knockout play. WD reflects individual match results and PD includes all group-stage games |
 | R5 B D E | Compare 15–12 game with source differences and aggregates | Returned PD is +3 Home and −3 Guest. Verify individual and team aggregate scope separately from WD |
 | R6 G H | Submit five paired categories, duplicate one player, try editing after submission | Only eligible distinct pairs in matching categories. Confirm simultaneous pre-start handoff and immutable submission |
 | R6 H I K L | Injury after event starts | No in-event replacement. Committee resolves actual score or retirement. Eligible replacement possible next team match |
+| R7 B D | Both Teams win fields return 4 | Display W as 4 once. Flag unequal values during testing |
 | R7 B D L | Tie two teams on wins with head-to-head winner behind on differential | Head-to-head winner leads regardless of sketch points |
 | R7 B K L | Tie three on team wins, vary one criterion at a time | Compare individual wins, then individual differential, then mutual differential, then recorded draw. Confirm tie subset handling before sign-off |
 | R7 B K L | Compare committee retention and uniform loss decisions | Only approved treatment appears, either retained results or 0–5 losses |
@@ -49,3 +52,21 @@ Trace R1–R10 to [the PDF sections and workbook rows](BUSINESS_RULES.md). Use a
 ## Phase 1 document checks
 
 2026-12-16 — Source inventory includes one workbook, four PDF pages and seven PNGs. Compare workbook labels and descriptions row by row, check page coverage and document links, and verify source checksums. API and browser checks remain pending.
+
+## Team formation review · 2026-12-16
+
+Passed document review against both pages of 组队指导意见 (§§I–VI). R1 distinguishes recommendations from second-team approval. No numeric roster limits found. UI and backend cases remain untested.
+
+## WD and PD review · 2026-12-16
+
+Checked workbook rows 15–20, 54–55, 65–66, 90, 98 and 120–121. Team Matches confirms both definitions. Rechecked all 121 field names and descriptions against the revised workbook. The WD and PD revision changed descriptions 15–20. Home and guest labels now agree with their descriptions. Backend aggregates remain untested.
+
+## Team wins review · 2026-12-16
+
+The subsequent revision changed only row 14, confirming equality with row 9. All 121 field names and descriptions match the workbook. API values and stage scope remain unverified.
+
+## Sponsor cover review · 2026-12-16
+
+Verified that the design notes use the owner-corrected address of 2623 Sanderford Rd, Raleigh, NC 27610. Compared the banner copy, sponsor roles and dates in [the design notes](WEBSITE_DESIGN.md#official-event-details-and-branding) with [the cover](reference/赞助商视频封面.png). The dates match R2–R3. Local zoneinfo returned EST (UTC−05:00) for America/New_York on both dates. The cover does not print a zone. API time encoding and page rendering remain untested.
+
+For A, verify both titles and sponsor credits against the cover on desktop and mobile. For A, C and E, check that the same fixture shows the same labeled Eastern time even on a device set to another zone.

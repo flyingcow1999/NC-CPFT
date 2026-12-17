@@ -17,11 +17,14 @@ Phase 1 document review is approved. API access and implementation await approva
 
 **Objective** — Establish what the existing API supports.
 
-- [x] Review workbook, PDF, seven sketches and access requirements.
+- [x] Review workbook, rules and team formation PDFs, seven sketches and access requirements.
 - [x] Map B, D and E to required capabilities and log gaps.
 - [x] Cross-reference rules, schema and acceptance tests.
 - [ ] Review official API documentation, metadata and backend permissions when supplied.
-- [ ] Resolve standings field definitions, relationship keys and organizer questions.
+- [x] Record official venue and bilingual branding from the sponsor cover and document the venue-local time assumption.
+- [x] Confirm WD and PD definitions and group-stage home and guest splits against revised workbook rows 15–20.
+- [x] Confirm that Teams rows 9 and 14 represent the same win total.
+- [ ] Resolve remaining standings fields, relationship keys and organizer questions.
 
 **Status** — Source extraction complete. API review pending. See docs/REST_API.md and docs/BUSINESS_RULES.md.
 

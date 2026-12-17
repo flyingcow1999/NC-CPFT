@@ -2,6 +2,22 @@
 
 [Portal.png](design-sketches/Portal.png) confirms the access split and page names. A–F serve public visitors. G–L require authenticated users and backend authorization. The six public PNGs show desktop design intent. Values, logos, locations and dates in sample records are illustrative. [Official rules](BUSINESS_RULES.md) control conflicts. [Workbook fields](DATA_SCHEMA.md) below are candidate mappings only.
 
+## Official event details and branding
+
+Use the [sponsor video cover](reference/赞助商视频封面.png) supplied by the project owner for the banner and sponsor credits. Keep the bilingual titles as printed. Cozyla appears in the Chinese title only.
+
+- **Chinese title** — 2026 北卡华人 Cozyla 匹克球友谊赛
+- **English title** — 2026 North Carolina Chinese American Community Pickleball Friendship Tournament
+- **Dates** — Saturday, November 14 through Sunday, November 15, 2026
+- **Venue** — Sanderford Road Park, 2623 Sanderford Rd, Raleigh, NC 27610. The project owner corrected the street number printed on the cover. The cover lists 10 dedicated pickleball courts.
+- **Organization logos** — 北卡华人大联盟 (NCCAS, North Carolina Chinese American Society) and 南北卡亚裔匹克球网球协会 (CAPTA, Carolina Asian Pickleball & Tennis Association)
+- **Exclusive Title Sponsor** — Cozyla
+- **Official Culinary Sponsor** — 大丰收鱼庄 (Good Harvest)
+- **Chinese tagline** — 以球会友 · 健康生活 · 团结社区 · 共建更美好的北卡华人社区
+- **English tagline** — Play Together · Stay Healthy · A Stronger Community · A Brighter Tomorrow
+
+Use Raleigh local time for schedules and match details, labeled Eastern Time (ET). This is inferred from the venue because the cover prints no time zone. The zone `America/New_York` observes EST (UTC−05:00) on both dates. Confirm how TablDA represents starting times before converting any values.
+
 ## Shared presentation
 
 Use the navy background, teal highlights, high-contrast headings, rounded panels and pickleball imagery seen in the sketches. Preserve bilingual branding and textual statuses alongside color. A shows Home, Standings, Schedule, Bracket, Teams and Matches. Selection routes for Teams and Matches are TBD. For desktop and mobile, proposed acceptance checks include stacking cards and filters, retaining readable table headings and keeping the selected team, stage and score visible when scrolling. Exact mobile layouts, assets and breakpoints TBD.
@@ -12,7 +28,7 @@ Source — [NC-CPFT 2026 Tournament Portal-1.png](design-sketches/NC-CPFT%202026
 
 Introduce the event with a title, date and location banner. Show four cards for teams, groups, events per fixture and stages. Below, place overview and formats left, latest results and upcoming matches center, progress and venue image right. Include View All Results and View Full Schedule.
 
-**Data** — Team Matches day, time, participants, stage, courts, status and side wins. Event copy, location, progress source, time zone, result ordering and limits TBD.
+**Data** — Team Matches day, time, participants, stage, courts, status and side wins. Use the official event details above. Progress source, result ordering and limits TBD.
 
 **Acceptance** — Progress follows R2–R3. Label the five events per team match. Schedule opens C. Results destination TBD.
 
@@ -22,7 +38,7 @@ Source — [2026 Pickleball Tournament Standings-2.png](design-sketches/2026%20P
 
 Switch Group A/B using tabs. Highlight the selected tab, top three ranks and points column. Show Rank, Team, MP, W, L, PF, PA, Diff and Pts above a legend and group format panel.
 
-**Data** — Teams only. Filter 抽签分组, display Group名次 and 名称. MP, W, L and Diff candidates are Match,Total, Match,Won,Total, Match,Lost,Total and Match,Total,PD respectively. See rows 9, 14 and 16–20 before approval. PF, PA, Pts and team icons TBD.
+**Data** — Teams only. Filter 抽签分组, display Group名次 and 名称. MP, W, L and Diff candidates are Match,Total, Match,Won,Total, Match,Lost,Total and Match,Total,PD respectively. Row 16 covers all group-stage games. Use row 9 for W. Row 14 reports the same total. PF, PA, Pts and team icons TBD.
 
 **Acceptance** — Show all seven teams per complete group in official order. No invented points or client ranking. Team selection to D is proposed.
 
@@ -32,7 +48,7 @@ Source — [2026 Pickleball Match Schedule-3.png](design-sketches/2026%20Pickleb
 
 Provide Date, Stage, Group and Court dropdowns with All defaults and Reset. Group rows by day and stage. Display Time, Court, Match, Stage, Group, Status and Score. Present Completed, In Progress and Scheduled distinctly.
 
-**Data** — Team Matches Day, Starting Time, Courts, Stage,Name, 分组H, 分组G, Status and H/G names and wins. Multiple courts, stage placeholders, stored statuses and time zone TBD.
+**Data** — Team Matches Day, Starting Time, Courts, Stage,Name, 分组H, 分组G, Status and H/G names and wins. Label schedule times ET. Multiple court assignments, stage placeholders, stored statuses and API time encoding TBD.
 
 **Acceptance** — Combine filters and reset to all. Preserve scheduled versus zero scores. Match selection to E proposed.
 
@@ -96,7 +112,7 @@ Review official outcomes. Confirm correction process, decision records and refre
 
 ## Source conflicts and open decisions
 
-- A says “5 Matches per Team”. R2 specifies six group fixtures per team and R4 five events per fixture. Raleigh appears in sketches only. Confirm venue. The PDF footer uses 联谊赛 while its title uses 友谊赛.
+- A says “5 Matches per Team”. R2 specifies six group fixtures per team and R4 five events per fixture. The cover confirms Raleigh and uses 友谊赛, matching the rules title. Use that spelling even where the rules footer says 联谊赛.
 - B shows six rows and five matches played alongside a seven-team legend. Treat as a partial example. The 2/0 points legend has no §IX basis. PF and PA units need clarification.
 - C shows one court per row while the workbook has Courts and Court at different levels. Confirm display. C and E disagree on sample A1 vs A2 timing, court and score. D shows October fixtures and eight players without rule support for those dates or roster size.
 - F puts quarterfinals and semifinals on Nov 14 and shows a 5–2 final. Apply Nov 15 and five events. C and F order fixtures differently. Follow pairings in §V without assuming QF numbers. Confirm medal results from TablDA.

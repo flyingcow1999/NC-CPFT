@@ -6,10 +6,22 @@ Primary source — [2026北卡华人匹克球友谊赛-Table Schema.xlsx](refere
 
 For **every table**, TablDA table ID, record ID property, primary key, uniqueness scope and access policy are TBD. For **every field**, field ID, API field name, data type, JSON representation, nullability, allowed values, formula versus editable status, relationship configuration and sample values are TBD. The workbook has no such metadata columns. Excel text storage describes the dictionary itself. Names containing ID or No do not establish record identity.
 
+## WD and PD
+
+The project owner confirmed both definitions on 2026-12-16. Team Matches rows 54–55 and 65–66 give the formulas for each side.
+
+- **WD** measures the difference in individual matches won (individual matches won minus individual matches lost). A 3–2 team result gives the winning side WD +1.
+- **PD** measures point difference (points won minus points lost). Its scope follows the record, from a game (120–121) through an individual match (90, 98) to a team match (55, 66).
+
+Teams rows 15–20 cover the group stage only. Rows 15–16 give totals, 17–18 cover home matches and 19–20 cover guest matches. WD counts individual wins minus losses and PD includes points from all group-stage games.
+
+## Team wins
+
+Row 14 explicitly equates `Match,Total,Won` with `Match,Won,Total` (row 9). Both represent the same team win total. Use row 9 once for W.
+
 ## Review flags
 
-- Rows 9 and 14 both describe total team wins. Confirm scope and the authoritative standings field.
-- Rows 18 and 20 both describe guest won minus lost despite PD labels and the H suffix in row 18. Compare rows 16, 55 and 66. Confirm PD versus WD and side before mapping.
+- Verify returned Teams values against group-stage test fixtures, including teams that also played knockout matches.
 - Rows 25–26 say “Seminar final”. Semifinal is inferred from SF and the rules. Row 82 has no corresponding guest number column in INDV Matches.
 - Treat password, contact, signature and internal notes fields as restricted pending review. See [access requirements](AUTHENTICATION.md).
 
@@ -31,13 +43,13 @@ For **every table**, TablDA table ID, record ID property, primary key, uniquenes
 | 11 | `Match,Lost,G` | Total lost team matches as guest team |
 | 12 | `Match,Lost,Total` | Total lost team matches |
 | 13 | `Match,Total` | Total matches played |
-| 14 | `Match,Total,Won` | Total team matches won |
-| 15 | `Match,Total,WD` | Total team matches, won - lost |
-| 16 | `Match,Total,PD` | Total team matches, point difference |
-| 17 | `Match,WD-H` | Total team matches, won - lost, as home team |
-| 18 | `Match,PD-H` | Total team matches, won - lost, as guest team |
-| 19 | `Match,WD-G` | Total team matches, won - lost, as guest team |
-| 20 | `Match,PD-G` | Total team matches, won - lost, as guest team |
+| 14 | `Match,Total,Won` | Total team matches won, = Match,Won,Total |
+| 15 | `Match,Total,WD` | Group stage individual matches, won - lost |
+| 16 | `Match,Total,PD` | Point difference for all group stage games |
+| 17 | `Match,WD-H` | Group stage individual matches, won - lost, as home team |
+| 18 | `Match,PD-H` | Group stage all games point difference, as home team |
+| 19 | `Match,WD-G` | Group stage individual matches, won - lost, as guest team |
+| 20 | `Match,PD-G` | Group stage all games point difference, as guest team |
 | 21 | `Group名次` | Ranking in group |
 | 22 | `Group名次编号` | Ranking name in group |
 | 23 | `QF结果` | Quarter Final result |

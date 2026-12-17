@@ -4,9 +4,13 @@ Authority — [2026北卡华人匹克球友谊赛-比赛规则.pdf](reference/20
 
 ## R1 · Purpose, teams and eligibility (p. 1 §§I–II, p. 3 §X)
 
-Promote healthy activity, participation, fair play and friendship among North Carolina Chinese communities, especially beginners and intermediate players (友谊第一、比赛第二). Draw 14 teams into A and B, seven each. Teammates wear matching colors. A player represents one team and plays at most one event per team match. Roster size, composition and eligibility depend on the missing 《组队指导意见》.
+Promote healthy activity, participation, fair play and friendship among North Carolina Chinese communities, especially beginners and intermediate players (友谊第一、比赛第二). Draw 14 teams into A and B, seven each. Teammates wear matching colors. A player represents one team and plays at most one event per team match.
 
-Teams rows 2, 4–6, 29–30 cover identity, draw, introduction and check-in. INDV Matches rows 84–85, 92–93 contain doubles slots. Stable player identity, eligibility and registered roster source are TBD.
+[组队指导意见](reference/组队指导意见%20-%202026北卡华人匹克球友谊赛.pdf) §§I–III, VI encourages teams to prioritize active members, develop beginners and intermediate players and invite experienced players to mentor them. Avoid recruiting strong players across teams for competitive advantage. Players with several affiliations choose in consultation with teams. The committee neither selects individual members nor checks identity, origin or residence. Treat these preferences as guidance on A and G. The document sets no roster size or skill quotas. Its internal title uses 联谊赛 while the filename uses 友谊赛. We assume both refer to this event.
+
+Under §§IV–V, one team per association is the norm. A second requires committee approval. Joint teams are discouraged. Unaffiliated players can request committee placement or formation of another team. For shortages, recruit and train internally first, then consult other teams or seek committee coordination.
+
+Teams rows 2, 4–6, 29–30 cover identity, draw, introduction and check-in. INDV Matches rows 84–85, 92–93 contain doubles slots. Stable player IDs, registered roster source and how second-team approval is recorded remain TBD.
 
 ## R2 · Group stage 小组循环赛 (p. 1 §§III–IV)
 
@@ -61,7 +65,7 @@ No substitution in a started event. For an injury preventing continuation the co
 
 For forfeiting, withdrawn or disqualified teams the committee decides whether to retain completed results or apply uniform 0–5 losses based on tournament progress. Do not auto-award or overwrite scores.
 
-Use Teams.Group名次 and Group名次编号 (21–22) as candidate outputs. Rows 7–20 have duplicate win descriptions and inconsistent PD labels. A group-wide individual win total, tie subset scope, restart after a partial tie, head-to-head differential for multiple teams, draw recording and decision overrides are TBD. WD is not evidence of individual win count. Sketch B's points system is absent from §IX.
+Use Teams.Group名次 and Group名次编号 (21–22) as candidate outputs. Rows 9 and 14 represent the same team win total. Count it once. Rows 15–20 specify group-stage totals and home and guest splits. WD and PD are defined in [the schema notes](DATA_SCHEMA.md#wd-and-pd). A group-wide individual win total, tie subset scope, restart after a partial tie, head-to-head differential for multiple teams, draw recording and decision overrides are TBD. WD is not evidence of individual win count. Sketch B's points system is absent from §IX.
 
 ## R8 · Officiating and discipline (pp. 3–4 §§XI, XIII)
 
