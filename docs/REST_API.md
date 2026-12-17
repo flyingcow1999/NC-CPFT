@@ -103,3 +103,15 @@ Document quotas and retry guidance.
 TBD — awaiting official TablDA documentation.
 
 Pair each sanitized request with its expected response.
+
+## Phase 1 evidence and required reads
+
+The supplied [2026北卡华人匹克球友谊赛-Table Schema.xlsx](reference/2026%E5%8C%97%E5%8D%A1%E5%8D%8E%E4%BA%BA%E5%8C%B9%E5%85%8B%E7%90%83%E5%8F%8B%E8%B0%8A%E8%B5%9B-Table%20Schema.xlsx), rules PDF and seven sketches contain no REST contract. All methods, endpoint paths, parameter names, headers, response envelopes, record structures and examples remain TBD. JSON and fetch() are project choices. Workbook labels are display names. See [relationship evidence](RELATIONSHIPS.md) and [capability review](API_GAP_ANALYSIS.md).
+
+| Page | Required behavior to verify | Requested example evidence |
+|---|---|---|
+| B | Select Teams by group, return every page in authoritative rank order | Sanitized list with record identities, ranking, calculated statistics, zero, null, blank and pagination metadata |
+| D | Select one Teams record and all Team Matches for Home OR Guest | Single record and both reference shapes, filtering syntax, stable IDs and overlapping page handling |
+| E | Select one Team Matches record and scope INDV Matches and Games to parents | Nested or separate responses for group and knockout fixtures, game ordering and unused games |
+
+Request the versioned specification, metadata export, safe field selection and error examples, access and CORS policy and approved test origin. Verify server-side exclusion of restricted fields before public reads. Confirm result freshness after recalculation. No calls made.

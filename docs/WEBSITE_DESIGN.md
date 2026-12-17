@@ -1,171 +1,102 @@
 # Website design
 
-TBD entries await page specifications. Table names describe conceptual sources. Confirm public visibility before exposing any fields.
+[Portal.png](design-sketches/Portal.png) confirms the access split and page names. A–F serve public visitors. G–L require authenticated users and backend authorization. The six public PNGs show desktop design intent. Values, logos, locations and dates in sample records are illustrative. [Official rules](BUSINESS_RULES.md) control conflicts. [Workbook fields](DATA_SCHEMA.md) below are candidate mappings only.
+
+## Shared presentation
+
+Use the navy background, teal highlights, high-contrast headings, rounded panels and pickleball imagery seen in the sketches. Preserve bilingual branding and textual statuses alongside color. A shows Home, Standings, Schedule, Bracket, Teams and Matches. Selection routes for Teams and Matches are TBD. For desktop and mobile, proposed acceptance checks include stacking cards and filters, retaining readable table headings and keeping the selected team, stage and score visible when scrolling. Exact mobile layouts, assets and breakpoints TBD.
 
 ## Page A — Tournament Overview
 
-- Page objective — Introduce the tournament.
-- Intended users — Public visitors
-- Access requirements — Public
-- Layout — TBD
-- Data sources — TBD
-- Required fields — TBD
-- Filtering requirements — TBD
-- User interactions — TBD
-- Navigation — TBD
-- Responsive design requirements — Desktop and mobile, layout details TBD
-- Acceptance criteria — TBD
+Source — [NC-CPFT 2026 Tournament Portal-1.png](design-sketches/NC-CPFT%202026%20Tournament%20Portal-1.png)
+
+Introduce the event with a title, date and location banner. Show four cards for teams, groups, events per fixture and stages. Below, place overview and formats left, latest results and upcoming matches center, progress and venue image right. Include View All Results and View Full Schedule.
+
+**Data** — Team Matches day, time, participants, stage, courts, status and side wins. Event copy, location, progress source, time zone, result ordering and limits TBD.
+
+**Acceptance** — Progress follows R2–R3. Label the five events per team match. Schedule opens C. Results destination TBD.
 
 ## Page B — Group Standings
 
-- Page objective — Show group standings.
-- Intended users — Public visitors
-- Access requirements — Public
-- Layout — TBD
-- Data sources — Teams
-- Required fields — TBD
-- Filtering requirements — TBD
-- User interactions — TBD
-- Navigation — TBD
-- Responsive design requirements — Desktop and mobile, layout details TBD
-- Acceptance criteria — Retrieve standings from a single table.
+Source — [2026 Pickleball Tournament Standings-2.png](design-sketches/2026%20Pickleball%20Tournament%20Standings-2.png)
+
+Switch Group A/B using tabs. Highlight the selected tab, top three ranks and points column. Show Rank, Team, MP, W, L, PF, PA, Diff and Pts above a legend and group format panel.
+
+**Data** — Teams only. Filter 抽签分组, display Group名次 and 名称. MP, W, L and Diff candidates are Match,Total, Match,Won,Total, Match,Lost,Total and Match,Total,PD respectively. See rows 9, 14 and 16–20 before approval. PF, PA, Pts and team icons TBD.
+
+**Acceptance** — Show all seven teams per complete group in official order. No invented points or client ranking. Team selection to D is proposed.
 
 ## Page C — Match Schedule
 
-- Page objective — Show the match schedule.
-- Intended users — Public visitors
-- Access requirements — Public
-- Layout — TBD
-- Data sources — TBD
-- Required fields — TBD
-- Filtering requirements — TBD
-- User interactions — TBD
-- Navigation — TBD
-- Responsive design requirements — Desktop and mobile, layout details TBD
-- Acceptance criteria — TBD
+Source — [2026 Pickleball Match Schedule-3.png](design-sketches/2026%20Pickleball%20Match%20Schedule-3.png)
+
+Provide Date, Stage, Group and Court dropdowns with All defaults and Reset. Group rows by day and stage. Display Time, Court, Match, Stage, Group, Status and Score. Present Completed, In Progress and Scheduled distinctly.
+
+**Data** — Team Matches Day, Starting Time, Courts, Stage,Name, 分组H, 分组G, Status and H/G names and wins. Multiple courts, stage placeholders, stored statuses and time zone TBD.
+
+**Acceptance** — Combine filters and reset to all. Preserve scheduled versus zero scores. Match selection to E proposed.
 
 ## Page D — Team Details
 
-- Page objective — Show a team and its related matches.
-- Intended users — Public visitors
-- Access requirements — Public
-- Layout — TBD
-- Data sources — Teams and Team Matches
-- Required fields — TBD
-- Filtering requirements — TBD
-- User interactions — TBD
-- Navigation — TBD
-- Responsive design requirements — Desktop and mobile, layout details TBD
-- Acceptance criteria — Retrieve matches related to the selected team in either role.
+Source — [Team A1 Pickleball Details-4.png](design-sketches/Team%20A1%20Pickleball%20Details-4.png)
+
+Show crest, name, group and introduction above rank/group size, wins, losses, team points, points against and differential. Place roster (#, name, gender, primary events) beside recent matches (date, opponent, stage, result, team score).
+
+**Data** — Teams 名称, 抽签分组, 介绍 and B statistics. Team Matches Day, Stage,Name, H/G identity, results and wins in either role. Registered roster, crest, points totals and publication consent TBD.
+
+**Acceptance** — Show each related match once from the selected team’s perspective. Match Details opens E. View All Matches scope and recent ordering TBD.
 
 ## Page E — Match Details
 
-- Page objective — Show a team match, individual matches and games.
-- Intended users — Public visitors
-- Access requirements — Public
-- Layout — TBD
-- Data sources — Team Matches, INDV Matches and Games
-- Required fields — TBD
-- Filtering requirements — TBD
-- User interactions — TBD
-- Navigation — TBD
-- Responsive design requirements — Desktop and mobile, layout details TBD
-- Acceptance criteria — Retrieve individual matches and their games for the selected team match.
+Source — [Pickleball Team Match Details-5.png](design-sketches/Pickleball%20Team%20Match%20Details-5.png)
+
+Show fixture identifier, paired shields, teams, groups and central team score. Follow with date, time, court and stage. Show event number, category, result, numbered game scores and winner, then both individual-win totals.
+
+**Data** — Team Matches rows 35–68, INDV Matches 单项, INDV Match No, side results and games won, Games IMG No, Points,H, Points,G and side results. Public identifier, event order mapping and knockout result notation TBD.
+
+**Acceptance** — Scope to one fixture. Maintain Home/Guest order through all five events. Show G1 for group play and actual games for best-of-three. Unplayed slots never imply a score.
 
 ## Page F — Knockout Bracket
 
-- Page objective — Show the knockout bracket.
-- Intended users — Public visitors
-- Access requirements — Public
-- Layout — TBD
-- Data sources — TBD
-- Required fields — TBD
-- Filtering requirements — TBD
-- User interactions — TBD
-- Navigation — TBD
-- Responsive design requirements — Desktop and mobile, layout details TBD
-- Acceptance criteria — TBD
+Source — [Knockout Bracket Tournament Dashboard-6.png](design-sketches/Knockout%20Bracket%20Tournament%20Dashboard-6.png)
+
+Connect four quarterfinal cards to two semifinals and a final. Show a separate third-place card, champion trophy, bronze marker and round legend. Include matchup, time, court, team scores and highlighted winners.
+
+**Data** — Teams rows 21–28 and Team Matches stage, participants, schedule and results. Seed links, unresolved slots and award source TBD.
+
+**Acceptance** — Follow R3 including semifinal losers. Preserve progression on tablet and mobile. No filter or click behavior specified.
+
+## Protected page specifications
+
+Only the portal diagram supplies these pages. The following are inferred review criteria from the rules. For each page the role, layout, required field list, filters, actions, navigation and mobile details remain TBD. No writes approved.
 
 ## Page G — Team Portal
 
-- Page objective — Provide team access.
-- Intended users — Authenticated users, specific roles TBD
-- Access requirements — Authentication and backend authorization required
-- Layout — TBD
-- Data sources — TBD
-- Required fields — TBD
-- Filtering requirements — TBD
-- User interactions — TBD
-- Navigation — TBD
-- Responsive design requirements — Desktop and mobile, layout details TBD
-- Acceptance criteria — TBD
+Review a team’s schedule and check-in. Verify scope before showing Teams.队员到齐签到.
 
 ## Page H — Lineup Submission
 
-- Page objective — Submit lineups.
-- Intended users — Authenticated users, specific roles TBD
-- Access requirements — Authentication and backend authorization required
-- Layout — TBD
-- Data sources — TBD
-- Required fields — TBD
-- Filtering requirements — TBD
-- User interactions — TBD
-- Navigation — TBD
-- Responsive design requirements — Desktop and mobile, layout details TBD
-- Acceptance criteria — TBD
+Submit five matched doubles pairs using approved roster identities. Verify R6 lock and simultaneous handoff.
 
 ## Page I — Score Entry
 
-- Page objective — Enter scores.
-- Intended users — Authenticated users, specific roles TBD
-- Access requirements — Authentication and backend authorization required
-- Layout — TBD
-- Data sources — TBD
-- Required fields — TBD
-- Filtering requirements — TBD
-- User interactions — TBD
-- Navigation — TBD
-- Responsive design requirements — Desktop and mobile, layout details TBD
-- Acceptance criteria — TBD
+Report Games scores for an authorized event. Distinguish pending, forfeit and final results.
 
 ## Page J — Volunteer Portal
 
-- Page objective — Provide volunteer access.
-- Intended users — Authenticated users, specific roles TBD
-- Access requirements — Authentication and backend authorization required
-- Layout — TBD
-- Data sources — TBD
-- Required fields — TBD
-- Filtering requirements — TBD
-- User interactions — TBD
-- Navigation — TBD
-- Responsive design requirements — Desktop and mobile, layout details TBD
-- Acceptance criteria — TBD
+Review assignments. Confirm scope of INDV Matches volunteer fields and respect self-officiating.
 
 ## Page K — Organizer Dashboard
 
-- Page objective — Provide an organizer dashboard.
-- Intended users — Authenticated users, specific roles TBD
-- Access requirements — Authentication and backend authorization required
-- Layout — TBD
-- Data sources — TBD
-- Required fields — TBD
-- Filtering requirements — TBD
-- User interactions — TBD
-- Navigation — TBD
-- Responsive design requirements — Desktop and mobile, layout details TBD
-- Acceptance criteria — TBD
+Coordinate draw, courts and rulings. Verify the organizer’s delegated authority for each action.
 
 ## Page L — Results Management
 
-- Page objective — Manage results.
-- Intended users — Authenticated users, specific roles TBD
-- Access requirements — Authentication and backend authorization required
-- Layout — TBD
-- Data sources — TBD
-- Required fields — TBD
-- Filtering requirements — TBD
-- User interactions — TBD
-- Navigation — TBD
-- Responsive design requirements — Desktop and mobile, layout details TBD
-- Acceptance criteria — TBD
+Review official outcomes. Confirm correction process, decision records and refreshed TablDA results.
+
+## Source conflicts and open decisions
+
+- A says “5 Matches per Team”. R2 specifies six group fixtures per team and R4 five events per fixture. Raleigh appears in sketches only. Confirm venue. The PDF footer uses 联谊赛 while its title uses 友谊赛.
+- B shows six rows and five matches played alongside a seven-team legend. Treat as a partial example. The 2/0 points legend has no §IX basis. PF and PA units need clarification.
+- C shows one court per row while the workbook has Courts and Court at different levels. Confirm display. C and E disagree on sample A1 vs A2 timing, court and score. D shows October fixtures and eight players without rule support for those dates or roster size.
+- F puts quarterfinals and semifinals on Nov 14 and shows a 5–2 final. Apply Nov 15 and five events. C and F order fixtures differently. Follow pairings in §V without assuming QF numbers. Confirm medal results from TablDA.

@@ -35,4 +35,4 @@ Use responsive HTML5, CSS3 and vanilla JavaScript with native fetch() and JSON. 
 
 ## Status
 
-Phase 0 scaffold only. Open public/index.html directly in a browser for the offline placeholder. No installation is required. API review awaits reference materials and approval.
+Phase 1 source review is documented. The website remains a placeholder. Open public/index.html directly in a browser for the offline placeholder. No installation is required. API verification awaits official specifications and approved test access.

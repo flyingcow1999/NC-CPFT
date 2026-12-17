@@ -8,7 +8,7 @@ Create only a responsive offline HTML placeholder. Use no additional dependencie
 
 ## Prompt 1 — Project Review and Planning
 
-Pending assignment and approval.
+Review the supplied workbook, rules PDF and sketches without modifying originals. Preserve field labels and descriptions, distinguish documented relationships from inferences, map rules to A–L, develop acceptance tests and identify API and schema gaps. Documentation only.
 
 ## Prompt 2 — REST API Connectivity Test
 

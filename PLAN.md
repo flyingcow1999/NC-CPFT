@@ -1,6 +1,6 @@
 # Development plan
 
-Only Phase 0 is approved. Check tasks when verified. Record results in docs/TEST_CASES.md and significant changes in CHANGELOG.md.
+Phase 1 document review is approved. API access and implementation await approval. Check tasks when verified. Record results in docs/TEST_CASES.md and significant changes in CHANGELOG.md.
 
 ## Phase 0 — Project initialization (completed)
 
@@ -17,8 +17,13 @@ Only Phase 0 is approved. Check tasks when verified. Record results in docs/TEST
 
 **Objective** — Establish what the existing API supports.
 
-- [ ] Review official API, schema, relationships and access rules.
-- [ ] Map B, D and E to required capabilities and log gaps.
+- [x] Review workbook, PDF, seven sketches and access requirements.
+- [x] Map B, D and E to required capabilities and log gaps.
+- [x] Cross-reference rules, schema and acceptance tests.
+- [ ] Review official API documentation, metadata and backend permissions when supplied.
+- [ ] Resolve standings field definitions, relationship keys and organizer questions.
+
+**Status** — Source extraction complete. API review pending. See docs/REST_API.md and docs/BUSINESS_RULES.md.
 
 **Deliverables** — Annotated specifications and test plan.
 

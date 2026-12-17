@@ -19,3 +19,33 @@ All functional cases are pending approval and unrun. Use sanitized test records 
 ## Phase 0 verification
 
 2026-12-15 — Passed local checks for 22 Git-visible files, representative ignore patterns, 12 page sections, 10 phases, balanced HTML tags, viewport and fluid sizing declarations, and absence of external assets or scripts. Browser rendering and API behavior remain untested.
+
+## Rule-based acceptance scenarios
+
+Trace R1–R10 to [the PDF sections and workbook rows](BUSINESS_RULES.md). Use approved synthetic fixtures and compare against independently confirmed TablDA outputs. These are planned tests, including manual procedure reviews where the schema lacks support. No functional tests run. Protected actions require approval and a test environment.
+
+| ID / pages | Fixture or action | Expected evidence |
+|---|---|---|
+| R1 A D G H | Review roster with duplicate player across teams and uniform instructions | One team per player, same-color team clothing. Eligibility limits await 组队指导意见 |
+| R2 A B C K | Load completed two-group schedule and switch groups | Seven teams each, six fixtures and one bye each over seven rounds, 21 distinct pairings per group on Nov 14, four qualifiers each |
+| R3 C F K L | Supply known ranks different from draw numbers | Nov 15 QFs pair A1/B4, B2/A3, B1/A4, A2/B3. First two winners in this list meet, last two meet. Winners play final, losers play for third |
+| R4 D E I | Home wins first three, Guest wins last two. Reverse sides | Still incomplete at 3–0. Final 3–2 or 2–3 with corresponding W/L and WD. Reject 5–2 as an ordinary final |
+| R4 I L | Record approved in-play individual forfeits at both stages | Group 0–1 with 0–15, knockout 0–2 with 0–11 scores. Verify exceptional storage with committee |
+| R4–R5 E I J | Review match procedure | Paddle spin determines choice of end, other side serves. Assigned courts and balls, one one-minute timeout per side per game |
+| R5 E I | Compare group final candidates 15–13, 15–14, 16–14, 20–19, 21–19 | Only 15–13, 16–14 and 20–19 are valid ordinary finals. Switch at 8 without rest, no deuce switch |
+| R5 E I | Compare knockout 11–9, 11–10, 12–10, 15–14, 16–14 and series 2–0 versus 2–1 | Only 11–9, 12–10 and 15–14 valid. No played third game after 2–0. Switch after games one and two and at 6 in game three, no deuce switch |
+| R5 B D E | Compare 15–12 game with source differences and aggregates | Returned PD is +3 Home and −3 Guest. Verify individual and team aggregate scope separately from WD |
+| R6 G H | Submit five paired categories, duplicate one player, try editing after submission | Only eligible distinct pairs in matching categories. Confirm simultaneous pre-start handoff and immutable submission |
+| R6 H I K L | Injury after event starts | No in-event replacement. Committee resolves actual score or retirement. Eligible replacement possible next team match |
+| R7 B D L | Tie two teams on wins with head-to-head winner behind on differential | Head-to-head winner leads regardless of sketch points |
+| R7 B K L | Tie three on team wins, vary one criterion at a time | Compare individual wins, then individual differential, then mutual differential, then recorded draw. Confirm tie subset handling before sign-off |
+| R7 B K L | Compare committee retention and uniform loss decisions | Only approved treatment appears, either retained results or 0–5 losses |
+| R8 G I J K L | Escalate disputed call and possible misconduct | Players, leaders, committee in sequence. Chief referee coordinates only. Committee ruling final, disqualification discretionary |
+| R9 C G H J K | Review arrival at −10 minutes, absence at +10 and all five absent | Confirm lineup early. Missing event lost at threshold. Entire team loss requires decision. Vacate court immediately |
+| R10 A B C F K L | Include A/B exhibition after official matches | Confirm leader/captain selections and adjustable nominations. Five finals-format events, no impact on official rankings or medals |
+| Access A–L | Inspect approved anonymous payloads and test protected role boundaries | No password, signature or unauthorized contact data. Backend denies unauthorized reads, locked changes and unassigned writes |
+| Design A–F | Check phone and desktop with long names, filters, byes, unresolved slots and three games | Controls usable, reset restores all, labels stay associated with scores and sides. Unplayed differs from zero |
+
+## Phase 1 document checks
+
+2026-12-16 — Source inventory includes one workbook, four PDF pages and seven PNGs. Compare workbook labels and descriptions row by row, check page coverage and document links, and verify source checksums. API and browser checks remain pending.

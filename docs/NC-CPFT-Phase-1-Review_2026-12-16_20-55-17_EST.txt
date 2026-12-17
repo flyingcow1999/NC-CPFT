@@ -1,0 +1,381 @@
+NC-CPFT | PHASE 1 DOCUMENTATION REVIEW
+North Carolina Chinese American Community Pickleball Friendship Tournament
+December 16, 2026 | Review snapshot for the TablDA development team
+
+SUMMARY
+The source review is complete. API integration remains unverified. The first
+milestone is read-only access from a static HTML, CSS and vanilla JavaScript
+site using fetch() and JSON. No functional pages or API calls were made.
+
+1. SOURCE MATERIALS
+All nine files were readable and their checksums were unchanged.
+
+  2026 Pickleball Match Schedule-3.png
+  2026 Pickleball Tournament Standings-2.png
+  Knockout Bracket Tournament Dashboard-6.png
+  NC-CPFT 2026 Tournament Portal-1.png
+  Pickleball Team Match Details-5.png
+  Portal.png
+  Team A1 Pickleball Details-4.png
+  2026北卡华人匹克球友谊赛-Table Schema.xlsx
+  2026北卡华人匹克球友谊赛-比赛规则.pdf
+
+2. DOCUMENTATION STATUS
+Complete for supplied sources
+  BUSINESS_RULES.md — All 14 sections of the four-page PDF reviewed.
+  TEST_CASES.md — 11 baseline and 20 additional scenarios drafted, unrun.
+
+Partially complete
+  DATA_SCHEMA.md — All field labels extracted. Technical metadata TBD.
+  RELATIONSHIPS.md — Logical associations known. Physical keys TBD.
+  WEBSITE_DESIGN.md — Detailed A–F sketches. G–L preliminary only.
+  AUTHENTICATION.md — Access boundaries known. Enforcement TBD.
+  API_GAP_ANALYSIS.md — Capabilities identified. Support unverified.
+
+Awaiting specifications
+  REST_API.md — No endpoint, method, parameter, authentication scheme or
+  JSON response structure was documented in the nine sources reviewed.
+
+Updated project records
+  PLAN.md, CHANGELOG.md, README.md and PROMPTS.md.
+
+3. SCHEMA EXTRACTION
+The TablDA worksheet contains Table, Column Name and Description.
+All 121 fields were checked against the workbook. 60 descriptions are blank.
+
+Table             Fields   Excel rows
+Teams                 33   2–34
+Team Matches          37   35–71
+INDV Matches          35   72–106
+Games                 16   107–122
+
+Original labels are preserved, including 名称, 抽签分组, Group名次,
+Team H,组内编号, 队伍H,提交成绩人签名 and Points,H. Display labels alone
+do not establish API names or types. See section 10 for metadata requests.
+
+4. RELATIONSHIPS
+Teams (Home)  ──┐
+                ├── Team Matches ── INDV Matches ── Games
+Teams (Guest) ──┘
+
+Each fixture has a Home and Guest team and five events. Each event uses
+one game in group play or best of three in knockout play.
+
+| Association | Evidence | Candidate mapping |
+| Teams → Team Matches as Home | Prompt 0 and H statistics rows 7, 10, 52–56 | Row 48 Team H,ID → Teams key TBD. Rows 40, 47, 49 resemble group, number and name |
+| Teams → Team Matches as Guest | Prompt 0 and G statistics rows 8, 11, 63–67 | Row 59 Team G,ID → Teams key TBD. Compare rows 57, 58, 60 |
+| Team Matches → INDV Matches | Five events per fixture (§VI), rows 52–55 and 63–66 describe their aggregation | Row 72 Team Match,No → row 44 Team Match,No. Confirm scope against row 45 Team Match,组内 No |
+| INDV Matches → Games | Rows 111–113 explicitly identify a game's individual match and game number | INDV Match,No (111) → INDV Match No (78). Punctuation differs. Confirm whether team match context is also needed |
+| Team Matches → Games | Row 108 explicitly identifies the owning team match | Team Match,No (108) → row 44. Direct link versus lookup TBD |
+
+The table above lists association, evidence and candidate mapping.
+All physical joins remain TBD. Confirm global versus parent-scoped match
+numbers, lookup behavior, byes, forfeits and unused third games.
+
+5. OFFICIAL TOURNAMENT RULES AND PAGE IMPACT
+Authority — 2026北卡华人匹克球友谊赛-比赛规则.pdf, dated 2026-08-08. Section numbers follow the PDF. References to rows use DATA_SCHEMA.md from 2026北卡华人匹克球友谊赛-Table Schema.xlsx. Page impacts are design interpretations. No backend behavior has been verified.
+
+R1 · Purpose, teams and eligibility (p. 1 §§I–II, p. 3 §X)
+
+Promote healthy activity, participation, fair play and friendship among North Carolina Chinese communities, especially beginners and intermediate players (友谊第一、比赛第二). Draw 14 teams into A and B, seven each. Teammates wear matching colors. A player represents one team and plays at most one event per team match. Roster size, composition and eligibility depend on the missing 《组队指导意见》.
+
+Teams rows 2, 4–6, 29–30 cover identity, draw, introduction and check-in. INDV Matches rows 84–85, 92–93 contain doubles slots. Stable player identity, eligibility and registered roster source are TBD.
+
+R2 · Group stage 小组循环赛 (p. 1 §§III–IV)
+
+Saturday, November 14, 2026. Each team plays the other six in its group once over seven rounds, with one team per group resting each round. Top four per group advance. Derived schedule check — 21 fixtures per group, 42 total. Team Matches rows 37–47, 57–58 and 68 are candidates. Confirm how rounds and byes are represented and how group totals exclude later stages.
+
+R3 · Knockout stage 淘汰赛 (pp. 1–2 §§III, V)
+
+Sunday, November 15. A1 means first place in A here. Use confirmed group ranks, never infer seeds from draw order.
+
+| Quarterfinal pairing | Semifinal opponent for the winner |
+| A1 vs B4 | Winner of B2 vs A3 |
+| A2 vs B3 | Winner of B1 vs A4 |
+| B1 vs A4 | Winner of A2 vs B3 |
+| B2 vs A3 | Winner of A1 vs B4 |
+
+Semifinal winners contest first and second, losers contest third and fourth. Teams rows 21–28 contain rank and outcome labels. Team Matches rows 38–39, 46, 48–49, 59–60 describe stages and sides. Bracket slot IDs, advancement links and distinction between scheduled and resolved participants are TBD.
+
+R4 · Team scoring 团体赛 (p. 2 §VI)
+
+Play all five even after a clinch. Each individual match contributes one to its winner and zero to its loser. The higher total wins. Completed ordinary results in winner-first order are 5–0, 4–1 or 3–2. Keep Home and Guest orientation on screen. Each side may take one one-minute timeout per game.
+
+An individual forfeit (弃权), including after play begins, is a 0–1 loss with 0–15 in group play or 0–2 with 0–11 game scoring in best-of-three. Handling previously played points, game records and forfeit flags is TBD. See R6 for injuries and R7 for team withdrawals.
+
+Team Matches rows 52–56 and 63–67 describe side wins, losses, WD (individual wins minus losses), PD (points won minus lost) and result. These are different measures. Timeout and exceptional decision storage TBD.
+
+R5 · Games and court procedure (p. 2 §VII)
+
+Spin a paddle before each individual match for choice of end. The other side serves first. Use assigned courts and committee-provided balls. Teams cannot move themselves.
+
+| Stage | Win condition | Change ends |
+| Group | One game to 15, win by two after 14–14, first to 20 wins regardless of margin | Immediately at first 8 without a break. No extra switch in extended play |
+| Quarterfinal through medal matches | Best of three to 11, win by two after 10–10, hard cap 15 | After games one and two, and at first 6 in game three. No extra switch in extended play |
+
+INDV Matches rows 74–80 specify context. Games rows 113–121 cover sequence, name, status, points, W/L and opposite point differences. INDV Matches rows 86, 89–90, 94, 97–98 describe games won, W/L and points differential across games. Confirm status values and who validates scores.
+
+R6 · Lineups 出场名单 (p. 2 §VIII)
+
+Both teams simultaneously submit to the referee before each team match. Lock on submission. Pair like categories only — 男双1 (MD1), 男双2 (MD2), 混双1 (XD1), 混双2 (XD2), 女双1 (WD1). Codes follow the project and sketch E. Stored values for 单项 (row 80) are TBD. Apply R1 to all player slots.
+
+No substitution in a started event. For an injury preventing continuation the committee decides actual result versus retirement. An eligible teammate may replace the player in the next team match. Submission timestamp, simultaneous release, lineup recipient under self-officiating and locking mechanism are TBD. Score submitter fields do not establish lineup approval.
+
+R7 · Group ranking 小组排名 (p. 3 §IX)
+
+1. Compare team match wins (团体胜场).
+2. For two tied teams, the head-to-head winner ranks higher.
+3. For three or more tied teams compare individual match wins (单项胜场).
+4. If still tied compare individual point differential (单项净分).
+5. Then compare head-to-head point differential (双方相互比赛净分).
+6. Draw lots if still unresolved.
+
+For forfeiting, withdrawn or disqualified teams the committee decides whether to retain completed results or apply uniform 0–5 losses based on tournament progress. Do not auto-award or overwrite scores.
+
+Use Teams.Group名次 and Group名次编号 (21–22) as candidate outputs. Rows 7–20 have duplicate win descriptions and inconsistent PD labels. A group-wide individual win total, tie subset scope, restart after a partial tie, head-to-head differential for multiple teams, draw recording and decision overrides are TBD. WD is not evidence of individual win count. Sketch B's points system is absent from §IX.
+
+R8 · Officiating and discipline (pp. 3–4 §§XI, XIII)
+
+One chief referee interprets technical rules and coordinates without judging individual matches. Players self-officiate (自裁), treat uncertain line and fault calls with honesty and courtesy, and resolve disputes first between players, then team leaders, then the committee whose ruling is final. Respect officials, opponents, volunteers and staff. The committee may disqualify unsporting participants. For omissions it interprets and applies current USA Pickleball rules. Applicable edition TBD.
+
+INDV Matches rows 87–88, 95–96, 99–106 suggest reporting and review. Signature requirements, decision history and permissions TBD.
+
+R9 · Timing (p. 3 §XII)
+
+The committee publishes round starts and courts. Assemble and confirm lineups ten minutes early. Absence ten minutes after start loses that event. If none of the five can start on time, a team loss is discretionary. Vacate courts immediately after play. See Team Matches rows 36–43, 68 and INDV Matches rows 79, 99. Check-in granularity, official clock and adjudication records TBD.
+
+R10 · All-Star exhibition 全明星表演赛 (p. 4 §XIV)
+
+After official play on day two, A and B each field an All-Star team. After the draw the committee consults teams to select a leader and captain per group. Each team normally recommends two players (one man and one woman is an example). Leaders and captains may adjust by agreement for fatigue, schedules or availability while respecting team preferences. Play the same five events under finals rules. Exclude all exhibition results from official standings and awards. Stage designation, exhibition roster source and handling of the one-team restriction are TBD.
+
+Page impact and verification
+
+| Page | Rules | Implication |
+| A Overview | R1–R5, R10 | Explain format, dates, progress and separate exhibition |
+| B Standings | R2, R7, R10 | Show official group rankings only |
+| C Schedule | R2–R3, R5, R9–R10 | Show assigned dates, courts, byes and exhibition separately |
+| D Team | R1–R4, R7, R10 | Separate roster, group statistics and later matches |
+| E Match | R4–R6, R8–R9 | Preserve sides, five events, games and adjudicated outcomes |
+| F Bracket | R2–R3, R7, R10 | Follow official seeds, crossover and both medal matches |
+| G Team portal | R1, R6, R8–R9 | Check eligibility, arrival and dispute guidance |
+| H Lineup | R1, R4, R6, R9 | Enforce unique players, paired events and lock |
+| I Score entry | R4–R6, R8–R9 | Distinguish ordinary scores from rulings |
+| J Volunteer | R5, R8–R9 | Support assigned courts without assuming judging authority |
+| K Organizer | R1–R3, R6–R10 | Coordinate draw, schedule, rulings, advancement and exhibition |
+| L Results | R3–R10 | Respect decisions, ranking order and exclusions |
+
+Retrieve existing calculations from TablDA through the REST API. Verify formulas, stage scope and refresh timing against test fixtures. Missing outputs require clarification. Never recreate rankings, scores, differentials or bracket progression in JavaScript.
+
+6. INCONSISTENCIES AND CLARIFICATIONS
+- Rows 9 and 14 both describe total team wins. Confirm scope and the authoritative standings field.
+- Rows 18 and 20 both describe guest won minus lost despite PD labels and the H suffix in row 18. Compare rows 16, 55 and 66. Confirm PD versus WD and side before mapping.
+- Rows 25–26 say “Seminar final”. Semifinal is inferred from SF and the rules. Row 82 has no corresponding guest number column in INDV Matches.
+- Treat password, contact, signature and internal notes fields as restricted pending review. See access requirements.
+- INDV Match No and INDV Match,No have different punctuation.
+- Registered roster and player identity sources remain TBD.
+- Confirm support for multi-team ties, draws, disqualifications, lineup
+  locks, injury decisions, exhibition exclusions and score corrections.
+  Missing documentation does not establish missing functionality.
+
+- A says “5 Matches per Team”. R2 specifies six group fixtures per team and R4 five events per fixture. Raleigh appears in sketches only. Confirm venue. The PDF footer uses 联谊赛 while its title uses 友谊赛.
+- B shows six rows and five matches played alongside a seven-team legend. Treat as a partial example. The 2/0 points legend has no §IX basis. PF and PA units need clarification.
+- C shows one court per row while the workbook has Courts and Court at different levels. Confirm display. C and E disagree on sample A1 vs A2 timing, court and score. D shows October fixtures and eight players without rule support for those dates or roster size.
+- F puts quarterfinals and semifinals on Nov 14 and shows a 5–2 final. Apply Nov 15 and five events. C and F order fixtures differently. Follow pairings in §V without assuming QF numbers. Confirm medal results from TablDA.
+
+7. WEBSITE DESIGN
+Portal.png confirms the access split and page names. A–F serve public visitors. G–L require authenticated users and backend authorization. The six public PNGs show desktop design intent. Values, logos, locations and dates in sample records are illustrative. Official rules control conflicts. Workbook fields below are candidate mappings only.
+
+Shared presentation
+
+Use the navy background, teal highlights, high-contrast headings, rounded panels and pickleball imagery seen in the sketches. Preserve bilingual branding and textual statuses alongside color. A shows Home, Standings, Schedule, Bracket, Teams and Matches. Selection routes for Teams and Matches are TBD. For desktop and mobile, proposed acceptance checks include stacking cards and filters, retaining readable table headings and keeping the selected team, stage and score visible when scrolling. Exact mobile layouts, assets and breakpoints TBD.
+
+Page A — Tournament Overview
+
+Source — NC-CPFT 2026 Tournament Portal-1.png
+
+Introduce the event with a title, date and location banner. Show four cards for teams, groups, events per fixture and stages. Below, place overview and formats left, latest results and upcoming matches center, progress and venue image right. Include View All Results and View Full Schedule.
+
+Data — Team Matches day, time, participants, stage, courts, status and side wins. Event copy, location, progress source, time zone, result ordering and limits TBD.
+
+Acceptance — Progress follows R2–R3. Label the five events per team match. Schedule opens C. Results destination TBD.
+
+Page B — Group Standings
+
+Source — 2026 Pickleball Tournament Standings-2.png
+
+Switch Group A/B using tabs. Highlight the selected tab, top three ranks and points column. Show Rank, Team, MP, W, L, PF, PA, Diff and Pts above a legend and group format panel.
+
+Data — Teams only. Filter 抽签分组, display Group名次 and 名称. MP, W, L and Diff candidates are Match,Total, Match,Won,Total, Match,Lost,Total and Match,Total,PD respectively. See rows 9, 14 and 16–20 before approval. PF, PA, Pts and team icons TBD.
+
+Acceptance — Show all seven teams per complete group in official order. No invented points or client ranking. Team selection to D is proposed.
+
+Page C — Match Schedule
+
+Source — 2026 Pickleball Match Schedule-3.png
+
+Provide Date, Stage, Group and Court dropdowns with All defaults and Reset. Group rows by day and stage. Display Time, Court, Match, Stage, Group, Status and Score. Present Completed, In Progress and Scheduled distinctly.
+
+Data — Team Matches Day, Starting Time, Courts, Stage,Name, 分组H, 分组G, Status and H/G names and wins. Multiple courts, stage placeholders, stored statuses and time zone TBD.
+
+Acceptance — Combine filters and reset to all. Preserve scheduled versus zero scores. Match selection to E proposed.
+
+Page D — Team Details
+
+Source — Team A1 Pickleball Details-4.png
+
+Show crest, name, group and introduction above rank/group size, wins, losses, team points, points against and differential. Place roster (#, name, gender, primary events) beside recent matches (date, opponent, stage, result, team score).
+
+Data — Teams 名称, 抽签分组, 介绍 and B statistics. Team Matches Day, Stage,Name, H/G identity, results and wins in either role. Registered roster, crest, points totals and publication consent TBD.
+
+Acceptance — Show each related match once from the selected team’s perspective. Match Details opens E. View All Matches scope and recent ordering TBD.
+
+Page E — Match Details
+
+Source — Pickleball Team Match Details-5.png
+
+Show fixture identifier, paired shields, teams, groups and central team score. Follow with date, time, court and stage. Show event number, category, result, numbered game scores and winner, then both individual-win totals.
+
+Data — Team Matches rows 35–68, INDV Matches 单项, INDV Match No, side results and games won, Games IMG No, Points,H, Points,G and side results. Public identifier, event order mapping and knockout result notation TBD.
+
+Acceptance — Scope to one fixture. Maintain Home/Guest order through all five events. Show G1 for group play and actual games for best-of-three. Unplayed slots never imply a score.
+
+Page F — Knockout Bracket
+
+Source — Knockout Bracket Tournament Dashboard-6.png
+
+Connect four quarterfinal cards to two semifinals and a final. Show a separate third-place card, champion trophy, bronze marker and round legend. Include matchup, time, court, team scores and highlighted winners.
+
+Data — Teams rows 21–28 and Team Matches stage, participants, schedule and results. Seed links, unresolved slots and award source TBD.
+
+Acceptance — Follow R3 including semifinal losers. Preserve progression on tablet and mobile. No filter or click behavior specified.
+
+Protected page specifications
+
+Only the portal diagram supplies these pages. The following are inferred review criteria from the rules. For each page the role, layout, required field list, filters, actions, navigation and mobile details remain TBD. No writes approved.
+
+Page G — Team Portal
+
+Review a team’s schedule and check-in. Verify scope before showing Teams.队员到齐签到.
+
+Page H — Lineup Submission
+
+Submit five matched doubles pairs using approved roster identities. Verify R6 lock and simultaneous handoff.
+
+Page I — Score Entry
+
+Report Games scores for an authorized event. Distinguish pending, forfeit and final results.
+
+Page J — Volunteer Portal
+
+Review assignments. Confirm scope of INDV Matches volunteer fields and respect self-officiating.
+
+Page K — Organizer Dashboard
+
+Coordinate draw, courts and rulings. Verify the organizer’s delegated authority for each action.
+
+Page L — Results Management
+
+Review official outcomes. Confirm correction process, decision records and refreshed TablDA results.
+
+8. REST API AND AUTHENTICATION
+The supplied 2026北卡华人匹克球友谊赛-Table Schema.xlsx, rules PDF and seven sketches contain no REST contract. All methods, endpoint paths, parameter names, headers, response envelopes, record structures and examples remain TBD. JSON and fetch() are project choices. Workbook labels are display names. See relationship evidence and capability review.
+
+| Page | Required behavior to verify | Requested example evidence |
+| B | Select Teams by group, return every page in authoritative rank order | Sanitized list with record identities, ranking, calculated statistics, zero, null, blank and pagination metadata |
+| D | Select one Teams record and all Team Matches for Home OR Guest | Single record and both reference shapes, filtering syntax, stable IDs and overlapping page handling |
+| E | Select one Team Matches record and scope INDV Matches and Games to parents | Nested or separate responses for group and knockout fixtures, game ordering and unused games |
+
+Request the versioned specification, metadata export, safe field selection and error examples, access and CORS policy and approved test origin. Verify server-side exclusion of restricted fields before public reads. Confirm result freshness after recalculation. No calls made.
+
+Portal.png confirms public A–F and authenticated G–L only. 2026北卡华人匹克球友谊赛-比赛规则.pdf §§VIII, XI–XII define tournament responsibilities. They confer no documented API privileges.
+
+2026北卡华人匹克球友谊赛-Table Schema.xlsx includes Teams.Password (3), HT Password and GT Password (69–70, 100–101), V Password (102). Their presence establishes no login protocol. Exclude them from public responses and never compare credentials in browser code. Restrict contact fields (31–32, 50–51, 61–62), submitters and signatures (87–88, 95–96), volunteer and committee information (103–106) and internal notes pending explicit policy. Confirm roster consent and access to check-in data.
+
+Obtain role × record × field permissions for read, submission, confirmation, correction and finalization. Verify opponent lineup confidentiality before simultaneous submission, post-submission locks, assigned volunteer scope and committee-only rulings. These are proposed controls. Identity binding, backend enforcement and audit trail are TBD.
+
+9. ACCEPTANCE TESTING
+The following scenarios are proposed tests. No functional tests have run.
+
+| Case | Action | Expected result |
+| Single-table retrieval | Load B with a known Teams dataset | Displayed teams match the source |
+| Related-table retrieval | Open D for a team appearing in both roles | All and only its matches appear once |
+| Multi-level relationships | Open E for group and knockout examples | Five categories per match, with the correct games under each |
+| Calculated fields | Compare rankings and point differences including zero, null and empty values | Source results and value distinctions survive display |
+| Filtering and pagination | Apply documented AND/OR filters and traverse all pages in a stable order | Expected records appear once with no omissions |
+| Responsive display | Inspect narrow phone and desktop widths | Text remains readable and controls accessible without clipping |
+| Error handling | Simulate empty results, network failure and malformed JSON | Empty and failure states are distinct and expose no secrets |
+| Authentication | Exercise approved sign-in, sign-out and expiration cases | Protected access ends when authorization expires |
+| Unauthorized access prevention | Use approved test identities outside their record and field permissions | Backend denies protected reads and writes without disclosing data or changing records |
+| Data updates | After approval, submit valid and invalid scores and read back test records | Only authorized valid updates persist |
+| GitHub Pages deployment | After approval, check hosted links, assets and artifact manifest | Relative paths resolve and only visitor files are published |
+
+Trace R1–R10 to the PDF sections and workbook rows. Use approved synthetic fixtures and compare against independently confirmed TablDA outputs. These are planned tests, including manual procedure reviews where the schema lacks support. No functional tests run. Protected actions require approval and a test environment.
+
+| ID / pages | Fixture or action | Expected evidence |
+| R1 A D G H | Review roster with duplicate player across teams and uniform instructions | One team per player, same-color team clothing. Eligibility limits await 组队指导意见 |
+| R2 A B C K | Load completed two-group schedule and switch groups | Seven teams each, six fixtures and one bye each over seven rounds, 21 distinct pairings per group on Nov 14, four qualifiers each |
+| R3 C F K L | Supply known ranks different from draw numbers | Nov 15 QFs pair A1/B4, B2/A3, B1/A4, A2/B3. First two winners in this list meet, last two meet. Winners play final, losers play for third |
+| R4 D E I | Home wins first three, Guest wins last two. Reverse sides | Still incomplete at 3–0. Final 3–2 or 2–3 with corresponding W/L and WD. Reject 5–2 as an ordinary final |
+| R4 I L | Record approved in-play individual forfeits at both stages | Group 0–1 with 0–15, knockout 0–2 with 0–11 scores. Verify exceptional storage with committee |
+| R4–R5 E I J | Review match procedure | Paddle spin determines choice of end, other side serves. Assigned courts and balls, one one-minute timeout per side per game |
+| R5 E I | Compare group final candidates 15–13, 15–14, 16–14, 20–19, 21–19 | Only 15–13, 16–14 and 20–19 are valid ordinary finals. Switch at 8 without rest, no deuce switch |
+| R5 E I | Compare knockout 11–9, 11–10, 12–10, 15–14, 16–14 and series 2–0 versus 2–1 | Only 11–9, 12–10 and 15–14 valid. No played third game after 2–0. Switch after games one and two and at 6 in game three, no deuce switch |
+| R5 B D E | Compare 15–12 game with source differences and aggregates | Returned PD is +3 Home and −3 Guest. Verify individual and team aggregate scope separately from WD |
+| R6 G H | Submit five paired categories, duplicate one player, try editing after submission | Only eligible distinct pairs in matching categories. Confirm simultaneous pre-start handoff and immutable submission |
+| R6 H I K L | Injury after event starts | No in-event replacement. Committee resolves actual score or retirement. Eligible replacement possible next team match |
+| R7 B D L | Tie two teams on wins with head-to-head winner behind on differential | Head-to-head winner leads regardless of sketch points |
+| R7 B K L | Tie three on team wins, vary one criterion at a time | Compare individual wins, then individual differential, then mutual differential, then recorded draw. Confirm tie subset handling before sign-off |
+| R7 B K L | Compare committee retention and uniform loss decisions | Only approved treatment appears, either retained results or 0–5 losses |
+| R8 G I J K L | Escalate disputed call and possible misconduct | Players, leaders, committee in sequence. Chief referee coordinates only. Committee ruling final, disqualification discretionary |
+| R9 C G H J K | Review arrival at −10 minutes, absence at +10 and all five absent | Confirm lineup early. Missing event lost at threshold. Entire team loss requires decision. Vacate court immediately |
+| R10 A B C F K L | Include A/B exhibition after official matches | Confirm leader/captain selections and adjustable nominations. Five finals-format events, no impact on official rankings or medals |
+| Access A–L | Inspect approved anonymous payloads and test protected role boundaries | No password, signature or unauthorized contact data. Backend denies unauthorized reads, locked changes and unassigned writes |
+| Design A–F | Check phone and desktop with long names, filters, byes, unresolved slots and three games | Controls usable, reset restores all, labels stay associated with scores and sides. Unplayed differs from zero |
+
+10. INFORMATION REQUESTED
+
+Priority 1 — TablDA development team
+[ ] Versioned REST API specification, base URL and approved test environment.
+[ ] Supported browser authentication, public reads, CORS and allowed origins.
+[ ] Metadata, list and single-record endpoints, methods and parameters.
+[ ] Field selection, filters, AND/OR grouping, sorting and pagination.
+[ ] Relationship queries, lookup behavior and nested or separate responses.
+[ ] Calculated field retrieval, refresh timing and formula documentation.
+[ ] Sanitized JSON requests, responses, errors, rate limits and retry guidance.
+[ ] All four table IDs, primary record keys and uniqueness scopes.
+[ ] Field IDs, API names, data types, nullability, enums and JSON formats.
+[ ] Editable versus calculated fields and relationship configurations.
+[ ] Sanitized examples for each table, including both roles, group and
+    knockout play, zero, null, empty strings and missing values.
+[ ] Backend restrictions on fields and records available to public users.
+
+Priority 2 — Tournament organizers
+[ ] 组队指导意见, registered roster source and eligibility requirements.
+[ ] Official venue, time zone and approved tournament branding.
+[ ] Authoritative win fields and definitions of WD, PD, PF, PA and Pts.
+[ ] Tie subset handling, draw recording and committee overrides.
+[ ] All-Star storage and exclusion from official statistics.
+[ ] Public field list and permission for names, rosters and logos.
+
+Priority 3 — Protected workflows
+[ ] G–L sketches and team leader, volunteer and organizer permissions.
+[ ] Lineup submission, simultaneous release, locking and identity checks.
+[ ] Score confirmation, corrections, approvals and audit history.
+[ ] Backend record-level and field-level authorization documentation.
+
+Please supply sanitized material only. Exclude passwords, private API keys,
+tokens, administrator credentials and confidential participant records.
+
+11. VERIFICATION
+All nine originals passed checksum verification. All 121 fields, twelve
+page sections and documentation links were checked. Git whitespace checks
+passed. Website code was unchanged. No API requests, dependency installs,
+commits, pushes or deployments were performed during the review.
+
+12. RECOMMENDED NEXT ASSIGNMENT
+Prompt 1A — TablDA REST API and Metadata Review
+
+Map the versioned API specification and application metadata export to
+Pages B, D and E. Resolve the identity, calculation and public access
+questions before planning an approved read-only connectivity test.
+Functional development remains paused.
