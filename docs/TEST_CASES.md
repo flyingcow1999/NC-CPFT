@@ -70,3 +70,21 @@ The subsequent revision changed only row 14, confirming equality with row 9. All
 Verified that the design notes use the owner-corrected address of 2623 Sanderford Rd, Raleigh, NC 27610. Compared the banner copy, sponsor roles and dates in [the design notes](WEBSITE_DESIGN.md#official-event-details-and-branding) with [the cover](reference/赞助商视频封面.png). The dates match R2–R3. Local zoneinfo returned EST (UTC−05:00) for America/New_York on both dates. The cover does not print a zone. API time encoding and page rendering remain untested.
 
 For A, verify both titles and sponsor credits against the cover on desktop and mobile. For A, C and E, check that the same fixture shows the same labeled Eastern time even on a device set to another zone.
+
+## 2026-12-17 reference verification
+
+Passed local inventory and preservation checks. All 16 paths appear once in the [index](REFERENCE_INDEX.md), including two empty placeholders. Checksums matched before and after review. Extracted four rules pages and two formation pages, inspected eight PNG previews and read 122 workbook rows including headers. Checked workbook shared strings against the dictionary. Parsed OpenAPI 3.1 (137 paths, 49 schemas) and compared coverage with the guide. Local Markdown file targets resolved. No reference files found under public/. No deployment workflow or artifact to verify. Exclude hidden metadata such as .DS_Store from future releases.
+
+Pending approved test access per [gap analysis](API_GAP_ANALYSIS.md):
+
+- Verify preflight and actual responses from each origin. Check anonymous and role-scoped list, metadata and direct-row payloads for restricted values including mirrors. Stop if exposed. Verify 401, logout, 403, 422, 429, server failures, redirects and empty 200 responses.
+- Compare all six table definitions to the snapshot. Exercise multi-page B with mixed stages, partial ranks and stable version, D with both roles and duplicate names, E with mismatched parents and an unused third game. Preserve null, empty text, zero and absent keys independently.
+- Validate counts and bracket codes against organizer decisions. Check stored stage variants and separate match and game statuses. After separate write approval, test lineup locks, out-of-scope denials, stale updates, ignored keys and recalculation through Teams.
+
+## 2026-12-17 proposed plan review
+
+Checked the B/D/E field references in [PLAN.md](../PLAN.md) against their respective snapshot tables (§4.1–4.5). All matched. Confirmed the four table, field, query and single-row method/path combinations in generated OpenAPI and checked local plan link targets. Git whitespace checks passed. These are documentation checks only. No browser, TablDA or hosting tests ran.
+
+## 2026-12-17 initialization recheck after Prompt 1
+
+Passed local checks for required paths and placeholders, ten numbered phases with tasks and acceptance criteria, local documentation targets, representative ignore rules, 16 reference checksums and Git whitespace. Static inspection found responsive CSS and no script or external request in public/index.html. No browser rendering, deployment or API tests performed.

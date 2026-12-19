@@ -10,6 +10,12 @@ Create only a responsive offline HTML placeholder. Use no additional dependencie
 
 Review the supplied workbook, rules PDF and sketches without modifying originals. Preserve field labels and descriptions, distinguish documented relationships from inferences, map rules to A–L, develop acceptance tests and identify API and schema gaps. Documentation only.
 
+[Post-Prompt 1 review and supply checklist](NC-CPFT-Prompt%201-Review_2026-12-17_23-34-39_EST.txt) — 2026-12-17. Rechecked Prompt 0 in place and preserved the later technical review.
+
+## Phase 1 follow-up — Incorporate TablDA technical references
+
+2026-12-17 — Review and index all three reference trees. Reconcile platform, tournament and design evidence, document security and A–L gaps and update permanent guidance. Stop before implementation.
+
 ## Prompt 2 — REST API Connectivity Test
 
 Pending assignment and approval.

@@ -1,0 +1,124 @@
+NC-CPFT | PROMPT 1 REVIEW AND PLANNING FEEDBACK
+North Carolina Chinese American Community Pickleball Friendship Tournament
+December 17, 2026 | For the project owner and TablDA development team
+
+1. DECISION
+
+Phase 0 is complete. The project already had a local Git repository,
+documentation, references and a responsive offline placeholder. Reinitializing
+it would have risked losing work. The December 16 report is preserved.
+
+The existing REST contract describes enough operations to attempt all three
+read patterns. No running service has been tested. Direct anonymous live
+access from GitHub Pages is blocked under the documented configuration.
+Confirm browser access and safe public reads before approving implementation.
+
+2. PROJECT STRUCTURE AND FILE PURPOSES
+
+NC-CPFT/
+├── AGENTS.md          Working rules, security, approvals and source handling
+├── README.md          Objectives, architecture, pages A–L and status
+├── PLAN.md            Milestones, field mappings and acceptance criteria
+├── CHANGELOG.md       Project history
+├── .gitignore         Exclusions for secrets, private test data and local files
+├── docs/
+│   ├── REFERENCE_INDEX.md   Inventory and disclosure cautions
+│   ├── REST_API.md          Documented requests, responses and limits
+│   ├── DATA_SCHEMA.md       Workbook dictionary and schema worksheet
+│   ├── RELATIONSHIPS.md     Diagram, parent keys and join risks
+│   ├── WEBSITE_DESIGN.md    Public A–F and protected G–L requirements
+│   ├── BUSINESS_RULES.md    Scoring, eligibility, rankings and exceptions
+│   ├── AUTHENTICATION.md    Access requirements and session handling
+│   ├── TEST_CASES.md        Acceptance tests and verification record
+│   ├── API_GAP_ANALYSIS.md  Open questions and verification register
+│   ├── PROMPTS.md           Assignment history
+│   ├── NC-CPFT-Prompt 0.1-Review_2026-12-16_20-55-17_EST.txt
+│   ├── NC-CPFT-Prompt 1-Review_2026-12-17_23-34-39_EST.txt
+│   ├── design-sketches/     Seven design references
+│   ├── reference/           Workbook, rules, formation guidance and cover
+│   └── tablda/              REST guide, schema snapshot and generated OpenAPI
+├── public/
+│   ├── index.html           Offline placeholder only
+│   ├── css/.gitkeep
+│   ├── js/.gitkeep
+│   └── assets/.gitkeep
+├── tests/.gitkeep
+└── .github/workflows/.gitkeep
+
+This report is the new deliverable for the initialization recheck. The
+scaffold was retained. Documentation additions include reusable API, schema,
+page and verification templates and task checkboxes. No website or backend
+changes. Hidden system files and populated directory contents are omitted.
+
+3. EVIDENCE AND PROPOSED READ TESTS
+
+The December 16 inventory predates the technical references. See
+REFERENCE_INDEX.md for 14 reviewed sources. Use tablda/01_REST_API.md
+§§1–7 for the contract and tablda/02_DATA_SCHEMA.md §§2–10 for the
+December 15 snapshot. Generated OpenAPI omits authentication routes and
+misstates some response shapes. Confirm metadata before using snapshot keys.
+
+Four competition tables are supplemented by Team Members and Volunteers.
+The proposed approach uses static HTML5, CSS3 and vanilla JavaScript with
+native fetch and JSON. One reusable reader can query each table separately.
+The browser associates records. TablDA calculates all official results.
+
+B — Group Standings
+Query Teams by group. Verify seven distinct teams per full group across
+multiple pages. Compare organizer rank and returned WD/PD. Match totals
+include knockout play. Do not display those as group-only or infer rankings.
+
+D — Team Details
+Read one Teams record. Query Team Matches by mirrored Home OR Guest name.
+Verify both roles, duplicate names and unrelated records. Only request
+competing Team Members when roster disclosure is authorized.
+
+E — Match Details
+Read one Team Matches fixture. Filter INDV Matches and Games by fixture
+number. Group by individual match number and order by game number.
+Verify MD1, MD2, XD1, XD2 and WD1. Check one group game or best of three
+in knockout play. Distinguish unused games, zero, null, blank and missing.
+
+See ../PLAN.md for exact fields and methods. Send both pagination parameters.
+Check filtered counts, invalid OR fallback, missing rows returned with HTTP
+200, expired sessions and rate limiting. No nested endpoint is required.
+
+4. HOSTING AND SECURITY
+
+GitHub Pages can serve the visitor files. The REST guide §7 reports missing
+CORS headers and mandatory JWT for all versioned table calls. A signed-in
+test cannot establish anonymous public access. Browser-side field hiding
+cannot protect confidential values. Never ship a shared account or token.
+No additional backend is proposed. Publish only reviewed visitor files from
+public/ after separate approval. Review tracked technical files before push.
+
+5. OUTSTANDING SUPPLY CHECKLIST
+
+TablDA team — Provide sanitized documentation or confirmation only.
+[ ] Enabled nonproduction host, version, approved origins and access procedure.
+[ ] OPTIONS and actual response policy for JSON, methods and Authorization.
+[ ] Existing public read mechanism and server-enforced safe field list.
+[ ] Resolve differing owner accounts in the REST guide and schema snapshot.
+[ ] Current field metadata, sharing grants, relationship keys and uniqueness.
+[ ] Sanitized B/D/E examples covering both roles, group and knockout games,
+    paging, missing rows, permission denial and recalculation timing.
+
+Tournament organizers
+[ ] Explain 44 recorded group fixtures versus 42 implied by the rules.
+[ ] Confirm exhibition exclusion, group-only totals, tie decisions and whether
+    sketch PF, PA and points have authoritative sources.
+[ ] Resolve duplicate QF_W3 and confirm semifinal crossover assignments.
+[ ] Confirm roster consent, permitted public fields and approved assets.
+[ ] Confirm time encoding, forfeits, unused games and final score states.
+
+Later protected work
+[ ] Supply G–L layouts, role and assignment rules, lineup locks, authorized
+    correction procedures and audit requirements before planning writes.
+
+6. NEXT ASSIGNMENT
+
+Prompt 2 — REST API Connectivity Test, subject to approval.
+First confirm the access checklist. Then test only approved nonproduction
+reads from an approved browser origin. Report authenticated and public
+outcomes separately. If access cannot be established, document the blocker
+and return for a decision. Do not begin B/D/E implementation automatically.

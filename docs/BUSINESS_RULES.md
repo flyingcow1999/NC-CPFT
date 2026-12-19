@@ -10,7 +10,7 @@ Promote healthy activity, participation, fair play and friendship among North Ca
 
 Under §§IV–V, one team per association is the norm. A second requires committee approval. Joint teams are discouraged. Unaffiliated players can request committee placement or formation of another team. For shortages, recruit and train internally first, then consult other teams or seek committee coordination.
 
-Teams rows 2, 4–6, 29–30 cover identity, draw, introduction and check-in. INDV Matches rows 84–85, 92–93 contain doubles slots. Stable player IDs, registered roster source and how second-team approval is recorded remain TBD.
+Teams rows 2, 4–6, 29–30 cover identity, draw, introduction and check-in. INDV Matches rows 84–85, 92–93 contain doubles slots. Stable player IDs, roster verification and how second-team approval is recorded remain TBD.
 
 ## R2 · Group stage 小组循环赛 (p. 1 §§III–IV)
 
@@ -27,7 +27,7 @@ Sunday, November 15. A1 means first place in A here. Use confirmed group ranks, 
 | B1 vs A4 | Winner of A2 vs B3 |
 | B2 vs A3 | Winner of A1 vs B4 |
 
-Semifinal winners contest first and second, losers contest third and fourth. Teams rows 21–28 contain rank and outcome labels. Team Matches rows 38–39, 46, 48–49, 59–60 describe stages and sides. Bracket slot IDs, advancement links and distinction between scheduled and resolved participants are TBD.
+Semifinal winners contest first and second, losers contest third and fourth. Teams rows 21–28 contain rank and outcome labels. Team Matches rows 38–39, 46, 48–49, 59–60 describe stages and sides. Snapshot §5.4 gives candidate slots and codes. Confirm advancement with organizers.
 
 ## R4 · Team scoring 团体赛 (p. 2 §VI)
 
@@ -50,7 +50,7 @@ INDV Matches rows 74–80 specify context. Games rows 113–121 cover sequence, 
 
 ## R6 · Lineups 出场名单 (p. 2 §VIII)
 
-Both teams simultaneously submit to the referee before each team match. Lock on submission. Pair like categories only — 男双1 (MD1), 男双2 (MD2), 混双1 (XD1), 混双2 (XD2), 女双1 (WD1). Codes follow the project and sketch E. Stored values for 单项 (row 80) are TBD. Apply R1 to all player slots.
+Both teams simultaneously submit to the referee before each team match. Lock on submission. Pair like categories only — 男双1 (MD1), 男双2 (MD2), 混双1 (XD1), 混双2 (XD2), 女双1 (WD1). Codes follow the project and sketch E. Snapshot §6 lists the five Chinese labels above and abbreviates 女双1 as WD. Keep WD1 for the event to distinguish it from win difference. Apply R1 to all player slots.
 
 No substitution in a started event. For an injury preventing continuation the committee decides actual result versus retirement. An eligible teammate may replace the player in the next team match. Submission timestamp, simultaneous release, lineup recipient under self-officiating and locking mechanism are TBD. Score submitter fields do not establish lineup approval.
 
@@ -99,3 +99,16 @@ After official play on day two, A and B each field an All-Star team. After the d
 | L Results | R3–R10 | Respect decisions, ranking order and exclusions |
 
 Retrieve existing calculations from TablDA through the REST API. Verify formulas, stage scope and refresh timing against [test fixtures](TEST_CASES.md). Missing outputs require clarification. Never recreate rankings, scores, differentials or bracket progression in JavaScript.
+
+## Snapshot conflicts
+
+Compare [schema §§1–2, 4–6, 8–9](tablda/02_DATA_SCHEMA.md) with the rules cited in R2–R7 and R10.
+
+- Rules §IV gives 21 fixtures per group, 42 total. The snapshot reports 44 group and eight knockout fixtures. Identify both extra fixtures and confirm exhibition treatment before using counts or results.
+- §5.4 suggests fallback sorting by wins, WD and PD and recounting group wins. Neither establishes the official §IX order. Use organizer rank when confirmed. Request authoritative group-only totals and provisional ordering. Never derive either locally.
+- Rules §V pairs the winners of fixtures 45 and 47, and 48 and 46 by the snapshot's quarterfinal participants. The semifinal codes pair W1/W2 and W3/W4. Confirm code assignments before assuming sequential numbering. §8 reports duplicate QF_W3. Organizers must reconcile it. §4.1 describes manually entered advancement codes in formula columns without formulas. Keep those read-only pending clarification.
+- §§5.1–5.2 describe upward aggregation from Games through individual to team results. Confirm finality during partial play, tied game counts, forfeits and withdrawals before displaying a winner. Team Members §4.2 supplies roster candidates but cannot establish eligibility exceptions.
+
+## Result calculation and score submission
+
+R4–R7 define scoring, individual categories and tie-breaking. Use only TablDA results. For Page I, authorized submitter identity, allowed score transitions, validation of forfeits, correction rights and final confirmation are TBD. Require backend validation and verify returned game, event and fixture results after separately approved test writes.

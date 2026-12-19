@@ -4,7 +4,20 @@ Primary source — [2026北卡华人匹克球友谊赛-Table Schema.xlsx](refere
 
 ## Integration metadata
 
-For **every table**, TablDA table ID, record ID property, primary key, uniqueness scope and access policy are TBD. For **every field**, field ID, API field name, data type, JSON representation, nullability, allowed values, formula versus editable status, relationship configuration and sample values are TBD. The workbook has no such metadata columns. Excel text storage describes the dictionary itself. Names containing ID or No do not establish record identity.
+[Snapshot](tablda/02_DATA_SCHEMA.md) §§2–4 describes 2026-12-15. The workbook below preserves the four-table business dictionary. Use the linked §4 subsections for case-sensitive keys, types and input kinds. Verify numeric field IDs, nullability, access and schema drift through approved metadata before use.
+
+| Table | API ID | Snapshot rows | Source |
+|---|---|---|---|
+| Teams | 2099 | 14 | §4.1 |
+| Team Members | 2098 | 257 | §4.2 |
+| Team Matches | 2103 | 52 | §4.3 |
+| INDV Matches | 2101 | 260 | §4.4 |
+| Games | 2112 | 340 | §4.5 |
+| Volunteers | 2109 | 23 | §4.6 |
+
+Use integer id for a row within its table. [Business keys](RELATIONSHIPS.md) connect tables. Formula and Mirror are read-only. Input and Select still require authorization. Multi stores a JSON array encoded as text. Ignore formula/mirror companions. Check for template rows (row_hash cf_temp), test members and absent keys separately from valid zeros. §§6–8, 10 distinguish unplayed null points, empty results and zero PD. Missing fields remain unknown.
+
+§§4.1, 5.3–5.4 identify group fld__3, organizer rank fld__1, all-stage matches matchtotal_10jlO and losses matchlosttotal_10HZi. Group WD and PD are matchwdtotal_10AWI and matchpdtotal_12Lt0. Verify group-only W/L/MP before displaying standings.
 
 ## WD and PD
 
@@ -17,7 +30,7 @@ Teams rows 15–20 cover the group stage only. Rows 15–16 give totals, 17–18
 
 ## Team wins
 
-Row 14 explicitly equates `Match,Total,Won` with `Match,Won,Total` (row 9). Both represent the same team win total. Use row 9 once for W.
+Row 14 explicitly equates `Match,Total,Won` with `Match,Won,Total` (row 9). Both represent the same team win total. Row 9 (matchwontotal_9Ba6) duplicates row 14 (matchwinstotal_7HVe). Use once for all-stage W only.
 
 ## Review flags
 
@@ -173,3 +186,15 @@ Row 14 explicitly equates `Match,Total,Won` with `Match,Won,Total` (row 9). Both
 | 120 | `PD,H` | Home team point difference, Points,H - Points,G |
 | 121 | `PD,G` | Guest team point difference, Points,G - Points,H |
 | 122 | `Notes` | TBD |
+
+## Reusable schema record
+
+Repeat per table and field. Keep unverified values TBD and use sanitized samples only.
+
+| Table name | Table ID | Description | Relationship references | Source and verification date |
+|---|---|---|---|---|
+| TBD | TBD | TBD | TBD | TBD |
+
+| Field name | Field ID | API field name | Type | Description | Calculated or editable | Relationship references | Sample value |
+|---|---|---|---|---|---|---|---|
+| TBD | TBD | TBD | TBD | TBD | TBD | TBD | TBD |

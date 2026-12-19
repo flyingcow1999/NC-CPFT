@@ -22,6 +22,19 @@ Use Raleigh local time for schedules and match details, labeled Eastern Time (ET
 
 Use the navy background, teal highlights, high-contrast headings, rounded panels and pickleball imagery seen in the sketches. Preserve bilingual branding and textual statuses alongside color. A shows Home, Standings, Schedule, Bracket, Teams and Matches. Selection routes for Teams and Matches are TBD. For desktop and mobile, proposed acceptance checks include stacking cards and filters, retaining readable table headings and keeping the selected team, stage and score visible when scrolling. Exact mobile layouts, assets and breakpoints TBD.
 
+## Page specification template
+
+Apply these fields to each A–L section. Page-specific text below supplies known values. Unspecified details remain TBD.
+
+| Field | A–F | G–L |
+|---|---|---|
+| Objective and intended users | Page task for public visitors | Page task for authorized users, exact roles TBD |
+| Access | Public-safe fields only | Authentication and backend grants |
+| Layout and responsive design | Referenced sketch plus desktop and mobile checks | Desktop and mobile layouts TBD |
+| Data sources and required fields | Page data notes and [plan](../PLAN.md) | [Candidate mappings](API_GAP_ANALYSIS.md), grants TBD |
+| Filters, interactions and navigation | Page-specific selections and destinations | Permitted actions and routes TBD |
+| Acceptance criteria | Page checks below and approved data only | Verify authorized scope and denial outside it |
+
 ## Page A — Tournament Overview
 
 Source — [NC-CPFT 2026 Tournament Portal-1.png](design-sketches/NC-CPFT%202026%20Tournament%20Portal-1.png)
@@ -38,7 +51,7 @@ Source — [2026 Pickleball Tournament Standings-2.png](design-sketches/2026%20P
 
 Switch Group A/B using tabs. Highlight the selected tab, top three ranks and points column. Show Rank, Team, MP, W, L, PF, PA, Diff and Pts above a legend and group format panel.
 
-**Data** — Teams only. Filter 抽签分组, display Group名次 and 名称. MP, W, L and Diff candidates are Match,Total, Match,Won,Total, Match,Lost,Total and Match,Total,PD respectively. Row 16 covers all group-stage games. Use row 9 for W. Row 14 reports the same total. PF, PA, Pts and team icons TBD.
+**Data** — Teams only. Filter 抽签分组, display Group名次 and 名称. MP, W, L and Diff candidates are Match,Total, Match,Won,Total, Match,Lost,Total and Match,Total,PD respectively. Row 16 covers all group-stage games. Rows for MP/W/L include knockout play per snapshot §5.3. Withhold them from group-only standings unless verified for that scope. Row 14 reports the same total. PF, PA, Pts and team icons TBD.
 
 **Acceptance** — Show all seven teams per complete group in official order. No invented points or client ranking. Team selection to D is proposed.
 
@@ -48,7 +61,7 @@ Source — [2026 Pickleball Match Schedule-3.png](design-sketches/2026%20Pickleb
 
 Provide Date, Stage, Group and Court dropdowns with All defaults and Reset. Group rows by day and stage. Display Time, Court, Match, Stage, Group, Status and Score. Present Completed, In Progress and Scheduled distinctly.
 
-**Data** — Team Matches Day, Starting Time, Courts, Stage,Name, 分组H, 分组G, Status and H/G names and wins. Label schedule times ET. Multiple court assignments, stage placeholders, stored statuses and API time encoding TBD.
+**Data** — Team Matches Day, Starting Time, Courts, Stage,Name, 分组H, 分组G, Status and H/G names and wins. Label schedule times ET. See snapshot display guidance below.
 
 **Acceptance** — Combine filters and reset to all. Preserve scheduled versus zero scores. Match selection to E proposed.
 
@@ -58,7 +71,7 @@ Source — [Team A1 Pickleball Details-4.png](design-sketches/Team%20A1%20Pickle
 
 Show crest, name, group and introduction above rank/group size, wins, losses, team points, points against and differential. Place roster (#, name, gender, primary events) beside recent matches (date, opponent, stage, result, team score).
 
-**Data** — Teams 名称, 抽签分组, 介绍 and B statistics. Team Matches Day, Stage,Name, H/G identity, results and wins in either role. Registered roster, crest, points totals and publication consent TBD.
+**Data** — Teams 名称, 抽签分组, 介绍 and B statistics. Team Matches Day, Stage,Name, H/G identity, results and wins in either role. Roster approval, crest, points totals and publication consent TBD.
 
 **Acceptance** — Show each related match once from the selected team’s perspective. Match Details opens E. View All Matches scope and recent ordering TBD.
 
@@ -68,7 +81,7 @@ Source — [Pickleball Team Match Details-5.png](design-sketches/Pickleball%20Te
 
 Show fixture identifier, paired shields, teams, groups and central team score. Follow with date, time, court and stage. Show event number, category, result, numbered game scores and winner, then both individual-win totals.
 
-**Data** — Team Matches rows 35–68, INDV Matches 单项, INDV Match No, side results and games won, Games IMG No, Points,H, Points,G and side results. Public identifier, event order mapping and knockout result notation TBD.
+**Data** — Team Matches rows 35–68, INDV Matches 单项, INDV Match No, side results and games won, Games IMG No, Points,H, Points,G and side results. Public identifier, knockout result notation and final layout TBD.
 
 **Acceptance** — Scope to one fixture. Maintain Home/Guest order through all five events. Show G1 for group play and actual games for best-of-three. Unplayed slots never imply a score.
 
@@ -84,7 +97,7 @@ Connect four quarterfinal cards to two semifinals and a final. Show a separate t
 
 ## Protected page specifications
 
-Only the portal diagram supplies these pages. The following are inferred review criteria from the rules. For each page the role, layout, required field list, filters, actions, navigation and mobile details remain TBD. No writes approved.
+The diagram names these pages. Snapshot §9 adds H/I/J data recipes. The following are inferred review criteria from the rules. For each page the role, layout, required field list, filters, actions, navigation and mobile details remain TBD. No writes approved.
 
 ## Page G — Team Portal
 
@@ -116,3 +129,11 @@ Review official outcomes. Confirm correction process, decision records and refre
 - B shows six rows and five matches played alongside a seven-team legend. Treat as a partial example. The 2/0 points legend has no §IX basis. PF and PA units need clarification.
 - C shows one court per row while the workbook has Courts and Court at different levels. Confirm display. C and E disagree on sample A1 vs A2 timing, court and score. D shows October fixtures and eight players without rule support for those dates or roster size.
 - F puts quarterfinals and semifinals on Nov 14 and shows a 5–2 final. Apply Nov 15 and five events. C and F order fixtures differently. Follow pairings in §V without assuming QF numbers. Confirm medal results from TablDA.
+
+## Snapshot display guidance
+
+[Schema §§4–6, 9](tablda/02_DATA_SCHEMA.md) and [A–L mapping](API_GAP_ANALYSIS.md) refine the sketch requirements. Public live data remains blocked. Preserve the access split.
+
+- C shows startingtime_0GCt as text with venue-local time pending confirmation. Display the court_3FCB list and distinguish it from a single event court. Use stored stage names including Final and 3rd Place. The dropdown differs.
+- Match status progresses from 未开始 through 预提交队员名单, 预备 and 进行中 to 已完成. Games omit lineup submission and finish at 已结束. Preserve unknown values for review.
+- D requires roster clearance. E follows number_0 order and distinguishes unused third games from played zero scores. F shows unresolved slots as TBD with the returned code and uses mirrored names once available.

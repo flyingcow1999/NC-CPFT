@@ -17,3 +17,10 @@
 
 ## Completion
 Test each change against its acceptance criteria before marking it complete. Record results and limitations in docs/TEST_CASES.md. Update PLAN.md and CHANGELOG.md after significant changes. Stop at the approved milestone boundary.
+
+## Project Reference Materials
+
+- All files recursively under docs/tablda/ are official TablDA technical references, those under docs/reference/ are application-specific references and those under docs/design-sketches/ are website design references.
+- Consult docs/REFERENCE_INDEX.md before implementing functionality. Consult originals for technical detail or clarification. Review relevant new and modified sources and keep the index current for additions, changes and removals.
+- Preserve originals unchanged. Separate documented functionality from assumptions and proposed enhancements. Never invent endpoints, field identifiers, authentication mechanisms or unsupported capabilities. Report inconsistencies and request clarification when necessary.
+- Screen references for sensitive content before committing or pushing. Exclude all references from Pages.

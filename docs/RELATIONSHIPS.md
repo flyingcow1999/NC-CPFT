@@ -10,14 +10,18 @@ erDiagram
     INDV_Matches ||--|{ Games : "one or best of three"
 ```
 
-| Relationship | Explicit evidence | Inferred mapping to verify |
+## Snapshot joins
+
+[Schema §§3–4, 5.4, 9](tablda/02_DATA_SCHEMA.md) documents business values instead of foreign-key IDs. Verify against approved test records.
+
+| Child | Parent and key | Constraint |
 |---|---|---|
-| Teams → Team Matches as Home | Prompt 0 and H statistics rows 7, 10, 52–56 | Row 48 `Team H,ID` → Teams key TBD. Rows 40, 47, 49 resemble group, number and name |
-| Teams → Team Matches as Guest | Prompt 0 and G statistics rows 8, 11, 63–67 | Row 59 `Team G,ID` → Teams key TBD. Compare rows 57, 58, 60 |
-| Team Matches → INDV Matches | Five events per fixture (§VI), rows 52–55 and 63–66 describe their aggregation | Row 72 `Team Match,No` → row 44 `Team Match,No`. Confirm scope against row 45 `Team Match,组内 No` |
-| INDV Matches → Games | Rows 111–113 explicitly identify a game's individual match and game number | `INDV Match,No` (111) → `INDV Match No` (78). Punctuation differs. Confirm whether team match context is also needed |
-| Team Matches → Games | Row 108 explicitly identifies the owning team match | `Team Match,No` (108) → row 44. Direct link versus lookup TBD |
+| Team Members fld__0 | Teams fld__0 | Team name text. Filter fld__4vpD to 参加比赛(Competing) for D/H |
+| Team Matches teama_1z3O or teamb_2yGR (workbook 48, 59) | Teams fld__5 draw code, fld__5VGg rank code, qf5XLvl_7rRv or sfAhFqo_9U7s | For D query mirrored teamhname_2m1G OR teamgname_4vu5 by exact name |
+| INDV Matches teammatch_2hHJ (72) | Team Matches matchno_1ovk (44) | Integer, five events ordered by unique number_0 |
+| INDV Matches hometeam_1 and guestteam_4 | Teams fld__5 | Check unresolved knockout participants |
+| INDV Matches hometeamplayer1_2, hometeamplayer2_3 and guestteamplayer1_5, guestteamplayer2_6 | Team Members fld__1 | Copied names scoped to side and team |
+| INDV Matches fld__355Pi | Volunteers name_0biN | Name cannot authorize access |
+| Games teammatch_2hHJ (108) and number_0 (111) | Team Matches matchno_1ovk and INDV Matches number_0 (78) | Filter both child tables by fixture number, group Games by event number and order by fld__5yLc |
 
-Rows 73–77, 82–83, 91, 109–112 suggest repeated context. Lookup, formula and copied-value behavior are TBD. Row 114 calls Games.Name unique, without specifying an API key. Do not join by display names or assume 总体编号 equals an ID. Group draw numbers and final seeds have different meanings.
-
-For each edge obtain source and target field IDs, relationship ID if applicable, direction, key types, cardinality, null handling, reference payload and query syntax. Confirm future slots, byes, forfeits and unused third games. Test D in both roles and E with repeated event/game numbers across parents before relying on any join.
+On INDV Matches fld__5yLc means event category. On Games it means game number. Expect one group row or three knockout slots including unused games. Check both parents, missing matches, spelling changes and duplicate names or codes. Flag ambiguous records for review. Use returned mirrored participants without resolving advancement locally.

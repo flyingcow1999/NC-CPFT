@@ -1,5 +1,17 @@
 # Change log
 
+## 2026-12-17 — Initialization recheck and Prompt 1 feedback
+
+Verified the existing scaffold, restored task checkboxes for B/D/E, added reusable review templates and saved a dated report in docs/. Phase 0 remains complete.
+
+## 2026-12-17 — Proposed B, D and E validation plan
+
+Mapped read operations and fields to browser acceptance tests. Separated static hosting, authenticated retrieval and anonymous live access decisions. Awaiting approval.
+
+## 2026-12-17 — TablDA reference review
+
+Indexed 14 sources and two placeholders. Added permanent reference instructions, documented REST and six-table mappings, flagged browser and tournament conflicts and extended test plans. No application changes or API calls.
+
 ## 2026-12-16 — Sponsor video cover
 
 Applied the owner’s correction to 2623 Sanderford Rd. Recorded the venue, bilingual titles, taglines and sponsor credits. Adopted Raleigh local time as the schedule display assumption.

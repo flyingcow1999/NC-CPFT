@@ -1,10 +1,12 @@
 # Access and authentication
 
-These are requirements and questions. API support and authentication methods are unverified.
+[REST guide](tablda/01_REST_API.md) §§2–3, 7 describes POST /api/login with email in username and a password, returning a top-level JWT token. Send it as bearer authorization. GET /api/me returns the current user under data. POST /api/logout invalidates the token and returns success. Deployment and tournament grants remain unverified.
+
+[Schema](tablda/02_DATA_SCHEMA.md) §7 describes separate captain and volunteer passwords for entry workflows. These fields and their mirrors cannot establish REST identity. Require server-side exclusion of secrets, contact data, signatures and unauthorized roster or assignment details before delivery. Never log or persist full rows. Confirm denial for direct record IDs as well as filtered reads.
 
 ## Public access
 
-A–F are public. Confirm which records and fields may be returned.
+A–F require public access. Mandatory JWT and absent CORS block the planned direct reads. See [gaps](API_GAP_ANALYSIS.md). Confirm which records and fields may be returned.
 
 ## User authentication
 
@@ -32,7 +34,7 @@ Require backend enforcement of readable and writable fields. Field lists TBD.
 
 ## Session and token management
 
-TBD whether sessions or tokens apply and how expiration and revocation work.
+Default lifetime is 60 minutes with no REST refresh. Clear token state on logout or 401 and require sign-in again. The guide suggests sessionStorage for individual sessions. Storage policy remains under review.
 
 ## Credential protection
 
